@@ -1,0 +1,100 @@
+### REST Client (VS Code). Run the Day 1 "register provider" request first if you haven't.
+@baseUrl = http://localhost:5000/api
+@token = {{login.response.body.token}}
+@businessId = {{createBusiness.response.body.business._id}}
+
+@serviceId = {{createService2.response.body.service._id}}
+
+### 1. Log in as the provider (saves the token)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "provider@example.com",
+  "password": "password123"
+}
+
+
+### 2. Create a business (saves its id)
+# @name createBusiness
+POST {{baseUrl}}/businesses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Glow Beauty Salon",
+  "type": "salon",
+  "description": "Hair, nails and skin care in the heart of Colombo.",
+  "address": "45 Galle Road, Colombo 03",
+  "city": "Colombo",
+  "phone": "+94 11 234 5678"
+}
+
+
+### 3. Add services
+POST {{baseUrl}}/businesses/{{businessId}}/services
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Haircut",
+  "description": "Wash, cut and style",
+  "durationMinutes": 45,
+  "price": 2500
+}
+
+###
+# @name createService2
+POST {{baseUrl}}/businesses/{{businessId}}/services
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Manicure",
+  "durationMinutes": 30,
+  "price": 1800
+}
+
+
+### 4. Update a service (change the price)
+PUT {{baseUrl}}/businesses/{{businessId}}/services/{{serviceId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "price": 2000
+}
+
+### 5. Set weekly working hours (Mon-Sat, lunch break on Mon)
+PUT {{baseUrl}}/businesses/{{businessId}}/availability
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "schedule": [
+    { "dayOfWeek": 1, "startTime": "09:00", "endTime": "12:30" },
+    { "dayOfWeek": 1, "startTime": "13:30", "endTime": "18:00" },
+    { "dayOfWeek": 2, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 3, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 4, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 5, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 6, "startTime": "09:00", "endTime": "14:00" }
+  ]
+}
+
+### 6. Public: search and filter (no token needed)
+GET {{baseUrl}}/businesses?search=glow&type=salon&city=colombo&page=1&limit=10
+
+### 7. Public: business detail with services and hours
+GET {{baseUrl}}/businesses/{{businessId}}
+
+### 8. Provider: my businesses
+GET {{baseUrl}}/businesses/mine
+Authorization: Bearer {{token}}
+
+### 9. Remove a service (soft delete)
+DELETE {{baseUrl}}/businesses/{{businessId}}/services/{{serviceId}}
+Authorization: Bearer {{token}}
+
+### 10. Security check: log in as the CUSTOMER and try step 2 again. Expect 403.
