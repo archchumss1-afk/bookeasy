@@ -160,22 +160,22 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 - [x] JWT authentication
 - [x] Protected user endpoint
 - [x] Initial Git commit
-- [ ] Negative API testing
+- [x] Negative API testing
 
 ### Phase 2 — Business and Service Management
 
-- [ ] Business profiles
-- [ ] Service creation and management
-- [ ] Provider availability
-- [ ] Role-based authorization
+- [x] Business profiles
+- [x] Service creation and management
+- [x] Provider availability
+- [x] Role-based authorization
 
 ### Phase 3 — Appointment Management
 
-- [ ] Appointment booking
-- [ ] Appointment cancellation
+- [x] Appointment booking
+- [x] Appointment cancellation
 - [ ] Appointment rescheduling
-- [ ] Booking conflict prevention
-- [ ] Appointment history
+- [x] Booking conflict prevention
+- [x] Appointment history
 
 ### Phase 4 — Frontend Development
 

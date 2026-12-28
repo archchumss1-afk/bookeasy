@@ -1,0 +1,75 @@
+### REST Client (VS Code). Needs the Day 2 business, service and working hours to exist.
+### Change @date to a future date that falls on a working day (Day 2 hours were Mon-Sat).
+@baseUrl = http://localhost:5000/api
+@date = 2026-12-29
+@customerToken = {{loginCustomer.response.body.token}}
+@businessId = {{list.response.body.businesses[0]._id}}
+@serviceId = {{detail.response.body.services[0]._id}}
+@bookingId = {{booking.response.body.booking._id}}
+
+
+
+### 1. Register a customer (skip if you did this on Day 1)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Customer",
+  "email": "customer@example.com",
+  "password": "password123"
+}
+
+### 2. Log in as the customer
+# @name loginCustomer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "password123"
+}
+
+
+### 3. Find a business id (public)
+# @name list
+GET {{baseUrl}}/businesses
+
+
+### 4. Get the business with its services
+# @name detail
+GET {{baseUrl}}/businesses/{{businessId}}
+
+
+### 5. See the free slots for that service on that date (public)
+GET {{baseUrl}}/businesses/{{businessId}}/slots?date={{date}}&serviceId={{serviceId}}
+
+### 6. Book the 09:00 slot
+# @name booking
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+Authorization: Bearer {{customerToken}}
+
+{
+  "businessId": "{{businessId}}",
+  "serviceId": "{{serviceId}}",
+  "date": "{{date}}",
+  "startTime": "09:00"
+}
+
+
+### 7. Send step 6 AGAIN -> expect 409 "This time slot is not available"
+
+### 8. Look at the slots again: 09:00 and the overlapping times are gone
+GET {{baseUrl}}/businesses/{{businessId}}/slots?date={{date}}&serviceId={{serviceId}}
+
+### 9. My bookings
+GET {{baseUrl}}/bookings/me
+Authorization: Bearer {{customerToken}}
+
+### 10. Cancel the booking
+PATCH {{baseUrl}}/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{customerToken}}
+
+### 11. Cancel it AGAIN -> expect 409, then re-run step 8: the slot is free again
+PATCH {{baseUrl}}/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{customerToken}}

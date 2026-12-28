@@ -8,6 +8,7 @@ import {
   updateBusinessSchema,
   listBusinessesQuery,
 } from '../validators/business.validators.js';
+import { slotsQuery } from '../validators/booking.validators.js';
 import { createServiceSchema, updateServiceSchema } from '../validators/service.validators.js';
 import { availabilitySchema } from '../validators/availability.validators.js';
 import {
@@ -25,6 +26,7 @@ import {
   deleteService,
 } from '../controllers/service.controller.js';
 import { getAvailability, replaceAvailability } from '../controllers/availability.controller.js';
+import { getSlots } from '../controllers/booking.controller.js';
 
 const router = Router();
 
@@ -52,5 +54,8 @@ router.delete('/:id/services/:serviceId', ...ownerOnly, deleteService);
 // ---- Availability (weekly working hours) ----
 router.get('/:id/availability', loadActiveBusiness, getAvailability);
 router.put('/:id/availability', ...ownerOnly, validate(availabilitySchema), replaceAvailability);
+
+// ---- Bookable time slots for one service on one date ----
+router.get('/:id/slots', loadActiveBusiness, validate(slotsQuery, 'query'), getSlots);
 
 export default router;
