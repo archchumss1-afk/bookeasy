@@ -171,11 +171,11 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 ### Phase 3 — Appointment Management
 
-- [ ] Appointment booking
-- [ ] Appointment cancellation
+- [x] Appointment booking
+- [x] Appointment cancellation
 - [ ] Appointment rescheduling
-- [ ] Booking conflict prevention
-- [ ] Appointment history
+- [x] Booking conflict prevention
+- [x] Appointment history
 
 ### Phase 4 — Frontend Development
 

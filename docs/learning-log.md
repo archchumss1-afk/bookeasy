@@ -162,12 +162,87 @@ Testing tool: VS Code REST Client.
 
 ### Built
 
-- Pending
+- Implemented the appointment booking model.
+- Developed automatic appointment slot generation.
+- Added timezone-aware availability calculations.
+- Implemented appointment creation and cancellation.
+- Implemented customer booking history.
+- Added database-level double-booking prevention.
+- Implemented automated unit tests and concurrency testing.
 
 ### Learned
 
-- Pending
+- How service duration affects appointment availability.
+- How overlapping time intervals are detected.
+- How MongoDB unique multikey indexes prevent conflicting bookings.
+- The difference between unit testing and integration testing.
+- How race conditions occur during concurrent requests.
+- How Promise.all() executes asynchronous operations concurrently.
+- How appointment cancellation restores available slots.
+- How HTTP 409 Conflict represents resource conflicts.
+
+### Key Concepts
+
+**How does slot generation work?**
+
+The backend calculates possible appointment start times from
+business working hours, service duration and existing bookings.
+It excludes overlapping appointments, lunch breaks and past times.
+
+**How does double-booking prevention work?**
+
+The application checks availability before creating a booking.
+A unique MongoDB multikey index prevents confirmed appointments
+from occupying the same minute at the same business on the same date.
+
+**What is a race condition?**
+
+A race condition occurs when the outcome of an operation depends
+on the timing of concurrent operations. Multiple customers may
+attempt to reserve the same appointment simultaneously.
+
+**Why are service details stored in the booking document?**
+
+Service name, duration and price are stored as snapshots to
+preserve historical appointment information when a provider
+changes service details.
+
+### Testing Results
+
+- [x] Slot generation unit tests (10/10 passed)
+- [x] Available slot retrieval
+- [x] Appointment creation
+- [x] Duplicate booking rejection
+- [x] Overlapping slot removal
+- [x] Customer booking history
+- [x] Appointment cancellation
+- [x] Repeated cancellation rejection
+- [x] Slot restoration
+- [x] Concurrent booking test
+
+### Concurrency Test Results
+
+Five simultaneous booking requests were submitted for the
+same appointment slot using the same customer account.
+
+- Successful bookings: 1
+- Rejected conflicts: 4
+- Unexpected errors: 0
+- Result: PASS
 
 ### Challenges and Solutions
 
-- Pending
+- Resolved REST Client JSON formatting errors.
+- Troubleshot MongoDB authentication and DNS resolution errors.
+- Improved concurrency test assertions to reject unexpected
+  HTTP status codes.
+- Learned how to identify confirmed and cancelled bookings
+  using query parameters.
+
+### To Revisit
+
+- Appointment rescheduling.
+- Concurrent bookings with different overlapping start times.
+- Atomic weekly availability updates.
+- Automated API integration testing.
+- Multi-staff appointment scheduling.
