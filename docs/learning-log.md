@@ -246,3 +246,97 @@ same appointment slot using the same customer account.
 - Atomic weekly availability updates.
 - Automated API integration testing.
 - Multi-staff appointment scheduling.
+
+
+---
+
+## Day 4 — React Frontend and Authentication
+
+### Built
+
+- Initialized React using Vite and Tailwind CSS.
+- Integrated the frontend with the Express backend using Axios.
+- Implemented customer and provider registration.
+- Implemented login and logout functionality.
+- Created authentication state management using React Context.
+- Implemented role-based protected routes.
+- Developed business listings with search, filters and pagination.
+- Implemented session persistence using localStorage.
+- Added reusable UI components and automated component tests.
+
+### Learned
+
+- React components, props and state management.
+- React Router and client-side navigation.
+- Authentication using React Context.
+- Axios request and response interceptors.
+- JWT storage and session restoration.
+- Debouncing search inputs.
+- URL query parameters and filtering.
+- The difference between frontend and backend authorization.
+- Component testing using Vitest and React Testing Library.
+
+### Key Concepts
+
+**Why does AuthContext start in a loading state when a token exists?**
+
+The frontend must verify the saved token through the backend
+before deciding whether the user is authenticated. This avoids
+premature redirects during page refresh.
+
+**Why are search filters stored in the URL?**
+
+URL parameters allow users to refresh, bookmark and share
+filtered search results without losing the selected filters.
+
+**Why does the Axios interceptor skip logout for login failures?**
+
+A failed login may indicate incorrect credentials. It should
+display an appropriate error instead of triggering the global
+session expiration handler.
+
+**What is the downside of storing JWTs in localStorage?**
+
+JavaScript running on the page can access stored tokens,
+making them vulnerable to cross-site scripting attacks.
+Secure HttpOnly cookies are an alternative with appropriate
+CSRF protections.
+
+**Why does GuestOnly handle redirects after login?**
+
+It centralizes navigation decisions based on authentication
+state and allows users to return to their originally requested
+protected page.
+
+### Testing Results
+
+- [x] Frontend component tests (10/10 passed)
+- [x] Production build
+- [x] Backend API integration
+- [x] Business listing
+- [x] Search and filtering
+- [x] Customer registration
+- [x] Provider registration
+- [x] Session persistence
+- [x] Provider route protection
+- [ ] Reconfirm customer protected-route redirects
+- [ ] Mobile responsiveness testing
+
+### Challenges and Observations
+
+- Understood the difference between static demonstration
+  components and live database-driven content.
+- Learned how frontend authentication interacts with JWT APIs.
+- Identified a mismatch between the search label and backend
+  search functionality.
+- Identified opportunities to improve session restoration
+  during temporary network failures.
+
+### To Revisit
+
+- Business detail interface.
+- Interactive appointment slot picker.
+- Customer booking history interface.
+- Provider dashboard.
+- Secure token storage improvements.
+- Mobile responsiveness and accessibility.
