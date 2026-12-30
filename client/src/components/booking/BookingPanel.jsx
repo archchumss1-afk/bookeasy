@@ -86,7 +86,7 @@ export default function BookingPanel({ business, services, availability }) {
 
   if (services.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-line bg-white px-5 py-6 text-ink-soft">
+      <p className="rounded-xl border border-dashed border-line bg-surface px-5 py-6 text-ink-soft">
         This business has not added any services yet, so online booking is not available.
       </p>
     );
@@ -127,7 +127,7 @@ export default function BookingPanel({ business, services, availability }) {
   const closedAllWeek = openDays.size === 0;
 
   return (
-    <div className="space-y-8 rounded-xl border border-line bg-white p-5 sm:p-6">
+    <div className="space-y-8 rounded-xl border border-line bg-surface p-5 sm:p-6">
       <section aria-labelledby="step-service" className="space-y-3">
         <div id="step-service">
           <StepHeading number={1} title="Choose a service" active />

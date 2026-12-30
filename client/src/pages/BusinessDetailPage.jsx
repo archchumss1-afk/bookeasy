@@ -1,3 +1,4 @@
+import { BusinessImage } from '../components/BusinessRow.jsx';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getBusiness } from '../services/businessService.js';
@@ -57,6 +58,7 @@ export default function BusinessDetailPage() {
 
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <aside className="space-y-6">
+              <BusinessImage business={state.data.business} />
               <section aria-labelledby="visit-heading">
                 <h2 id="visit-heading" className="font-display text-lg font-semibold">
                   Visit

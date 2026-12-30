@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { listBusinesses } from '../services/businessService.js';
-import useDebouncedValue from '../hooks/useDebouncedValue.js';
 import { getErrorMessage } from '../utils/errors.js';
-import BusinessRow from '../components/BusinessRow.jsx';
-import SlotStrip from '../components/SlotStrip.jsx';
+import BusinessRow, { Pin } from '../components/BusinessRow.jsx';
 import Pagination from '../components/Pagination.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
-import { inputClass } from '../components/ui.js';
 
 const PAGE_SIZE = 8;
 const TYPE_OPTIONS = [
@@ -26,8 +23,6 @@ export default function BusinessesPage() {
 
   const [searchInput, setSearchInput] = useState(search);
   const [cityInput, setCityInput] = useState(city);
-  const debouncedSearch = useDebouncedValue(searchInput, 400);
-  const debouncedCity = useDebouncedValue(cityInput, 400);
 
   const [status, setStatus] = useState('loading'); // loading | success | error
   const [data, setData] = useState(null);
@@ -52,14 +47,14 @@ export default function BusinessesPage() {
     [setParams]
   );
 
-  // Push the typed text into the URL once typing pauses
+  // Update both filters together so typing and clearing never compete.
   useEffect(() => {
-    if (debouncedSearch.trim() !== search) updateParams({ search: debouncedSearch.trim() });
-  }, [debouncedSearch, search, updateParams]);
-
-  useEffect(() => {
-    if (debouncedCity.trim() !== city) updateParams({ city: debouncedCity.trim() });
-  }, [debouncedCity, city, updateParams]);
+    if (searchInput.trim() === search && cityInput.trim() === city) return;
+    const timer = setTimeout(() => {
+      updateParams({ search: searchInput.trim(), city: cityInput.trim() });
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchInput, cityInput, search, city, updateParams]);
 
   // Fetch whenever the URL filters change. Cancel the old request if a new one starts.
   useEffect(() => {
@@ -89,75 +84,50 @@ export default function BusinessesPage() {
 
   return (
     <div>
-      <section className="grid items-center gap-10 pb-10 pt-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <h1 className="max-w-xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Book a clinic or salon without the phone calls.
-          </h1>
-          <p className="mt-4 max-w-lg text-lg text-ink-soft">
-            Pick a service, see the times that are actually free, and confirm your appointment in a few taps.
-          </p>
-
-          <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-8 max-w-xl space-y-4">
-            <div>
-              <label htmlFor="search" className="block text-sm font-medium">
-                Search by name or service
-              </label>
-              <input
-                id="search"
-                type="search"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Try &quot;dental&quot; or &quot;haircut&quot;"
-                className={inputClass}
-              />
-            </div>
-            <div className="flex flex-wrap items-end gap-4">
-              <div className="min-w-40 flex-1">
-                <label htmlFor="city" className="block text-sm font-medium">
-                  City
-                </label>
-                <input
-                  id="city"
-                  type="text"
-                  value={cityInput}
-                  onChange={(e) => setCityInput(e.target.value)}
-                  placeholder="Colombo"
-                  className={inputClass}
-                />
-              </div>
-              <div role="group" aria-label="Business type" className="flex rounded-md border border-line bg-white p-1">
-                {TYPE_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={type === option.value}
-                    onClick={() => updateParams({ search, city, type: option.value })}
-                    className={`rounded px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                      type === option.value ? 'bg-pine text-white' : 'text-ink hover:bg-pine-tint'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+      <section className="hero">
+        <div className="wrap">
+          <h1>Book a clinic<br />or salon <em>online.</em></h1>
+          <p>Choose a service and see available times.</p>
+          <form role="search" className="finder" onSubmit={(event) => {
+            event.preventDefault();
+            updateParams({ search: searchInput.trim(), city: cityInput.trim() });
+            const heading = document.getElementById('results-heading');
+            heading?.focus();
+            heading?.scrollIntoView?.({ block: 'start' });
+          }}>
+            <label>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5" /><path d="m16 16 6 6" />
+              </svg>
+              <input aria-label="Search businesses" type="search" value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)} placeholder="Search businesses" />
+            </label>
+            <label>
+              <Pin />
+              <input aria-label="City" value={cityInput} onChange={(e) => setCityInput(e.target.value)} placeholder="Any city" />
+            </label>
+            <button type="submit">Search</button>
           </form>
         </div>
-        <div className="hidden lg:block">
-          <SlotStrip />
-        </div>
       </section>
-
-      <section aria-labelledby="results-heading">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="results-heading" className="font-display text-xl font-semibold">
-            {status === 'success'
-              ? hasFilters
-                ? `${total} ${total === 1 ? 'match' : 'matches'}`
-                : `${total} ${total === 1 ? 'business' : 'businesses'} to choose from`
-              : 'Businesses'}
-          </h2>
+      <section aria-labelledby="results-heading" className="wrap results">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="results-heading" tabIndex={-1}>Explore {city || 'businesses'}</h2>
+          <div role="group" aria-label="Business type" className="filters">
+            {TYPE_OPTIONS.map((option) => (
+              <button key={option.value} type="button" aria-pressed={type === option.value}
+                onClick={() => updateParams({ search: searchInput.trim(), city: cityInput.trim(), type: option.value })}>
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mt-2 mb-5 flex items-baseline justify-between gap-2 text-sm text-ink-soft">
+          <p role="status">
+            {status === 'success' && (hasFilters
+              ? `${total} ${total === 1 ? 'match' : 'matches'}`
+              : `${total} ${total === 1 ? 'business' : 'businesses'} to choose from`)}
+          </p>
           {hasFilters && (
             <button type="button" onClick={clearFilters} className="text-sm font-medium text-pine underline underline-offset-2">
               Clear filters
@@ -168,7 +138,7 @@ export default function BusinessesPage() {
         {status === 'error' && <ErrorMessage onRetry={() => setRetryKey((k) => k + 1)}>{error}</ErrorMessage>}
 
         {status === 'loading' && (
-          <ul aria-busy="true" aria-label="Loading businesses" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
+          <ul aria-busy="true" aria-label="Loading businesses" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
             {Array.from({ length: 4 }, (_, i) => (
               <li key={i} className="flex animate-pulse gap-4 px-5 py-5">
                 <span className="w-1.5 rounded-full bg-line" />
@@ -182,7 +152,7 @@ export default function BusinessesPage() {
         )}
 
         {status === 'success' && total === 0 && (
-          <div className="rounded-xl border border-dashed border-line bg-white px-6 py-12 text-center">
+          <div className="rounded-xl border border-dashed border-line bg-surface px-6 py-12 text-center">
             <p className="font-display text-lg font-semibold">
               {hasFilters ? 'No businesses match those filters.' : 'No businesses have joined yet.'}
             </p>
@@ -201,7 +171,7 @@ export default function BusinessesPage() {
 
         {status === 'success' && total > 0 && (
           <>
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+            <ul className="cards">
               {data.businesses.map((business) => (
                 <BusinessRow key={business._id} business={business} />
               ))}

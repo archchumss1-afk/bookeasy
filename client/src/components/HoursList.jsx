@@ -8,7 +8,7 @@ export default function HoursList({ availability }) {
   for (const range of availability) (byDay[range.dayOfWeek] ??= []).push(range);
 
   return (
-    <dl className="divide-y divide-line rounded-md border border-line bg-white text-sm">
+    <dl className="divide-y divide-line rounded-md border border-line bg-surface text-sm">
       {DISPLAY_ORDER.map((day) => (
         <div key={day} className="flex justify-between gap-4 px-3 py-2">
           <dt className="font-medium">{DAY_NAMES[day]}</dt>

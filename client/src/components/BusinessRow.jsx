@@ -1,38 +1,33 @@
 import { Link } from 'react-router-dom';
 import { BUSINESS_TYPE_LABELS } from '../utils/constants.js';
 
-// The coloured bar on the left carries information: green = clinic, yellow = salon
-const TYPE_STYLES = {
-  clinic: { bar: 'bg-pine', badge: 'bg-pine-tint text-pine-dark' },
-  salon: { bar: 'bg-turmeric', badge: 'bg-turmeric-tint text-ink' },
-};
+export function Pin() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+export function BusinessImage({ business }) {
+  const category = business.type === 'clinic' ? 'clinic' : /\b(spa|massage)\b/i.test(business.name) ? 'spa' : 'salon';
+  return <img className="cover" src={`/images/${category}.webp`} alt="" loading="lazy" />;
+}
 
 export default function BusinessRow({ business }) {
-  const style = TYPE_STYLES[business.type] || TYPE_STYLES.clinic;
   return (
     <li>
-      <Link
-        to={`/businesses/${business._id}`}
-        className="group flex items-stretch gap-4 bg-white px-4 py-4 hover:bg-pine-tint/50 sm:px-5"
-      >
-        <span aria-hidden="true" className={`w-1.5 shrink-0 rounded-full ${style.bar}`} />
-        <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-display text-lg font-semibold text-ink">{business.name}</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style.badge}`}>
-              {BUSINESS_TYPE_LABELS[business.type] || business.type}
-            </span>
-          </span>
-          <span className="mt-0.5 block text-sm text-ink-soft">
-            {business.address}, {business.city}
-          </span>
-          {business.description && (
-            <span className="mt-1 line-clamp-2 block max-w-prose text-sm text-ink">{business.description}</span>
-          )}
-        </span>
-        <span className="hidden shrink-0 items-center self-center rounded-md border border-line px-3 py-2 text-sm font-semibold text-pine group-hover:border-pine sm:inline-flex">
-          View times
-        </span>
+      <Link to={`/businesses/${business._id}`} className="listing">
+        <div className="overflow-hidden"><BusinessImage business={business} /></div>
+        <div className="p-5">
+          <span className="category">{BUSINESS_TYPE_LABELS[business.type] || business.type}</span>
+          <h3>{business.name}</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 text-ink-soft"><Pin />{business.city}</span>
+            <span className="font-semibold text-pine">View times <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
       </Link>
     </li>
   );

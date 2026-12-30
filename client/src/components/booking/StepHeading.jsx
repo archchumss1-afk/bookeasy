@@ -5,7 +5,7 @@ export default function StepHeading({ number, title, active }) {
       <span
         aria-hidden="true"
         className={`inline-flex size-6 items-center justify-center rounded-full text-xs font-semibold ${
-          active ? 'bg-pine text-white' : 'bg-line text-ink-soft'
+          active ? 'bg-pine text-mist' : 'bg-line text-ink-soft'
         }`}
       >
         {number}
