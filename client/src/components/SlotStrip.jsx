@@ -1,3 +1,5 @@
+import { formatTime } from '../utils/date.js';
+
 // Decorative sample of what booking looks like: some times taken, some free, one picked.
 const SAMPLE = [
   { time: '09:00', state: 'taken' },
@@ -20,7 +22,7 @@ export default function SlotStrip() {
       <div className="grid grid-cols-3 gap-2">
         {SAMPLE.map(({ time, state }) => (
           <span key={time} className={`rounded-full px-3 py-2 text-center text-sm tabular-nums ${CHIP[state]}`}>
-            {time}
+            {formatTime(time)}
           </span>
         ))}
       </div>

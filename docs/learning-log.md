@@ -340,3 +340,91 @@ protected page.
 - Provider dashboard.
 - Secure token storage improvements.
 - Mobile responsiveness and accessibility.
+
+---
+
+## Day 5 — Customer Booking Interface
+
+### Built
+
+- Implemented the business detail page.
+- Integrated the frontend with the booking backend APIs.
+- Developed reusable service, date and time slot selection components.
+- Implemented an interactive three-week appointment calendar.
+- Added appointment confirmation and conflict handling.
+- Implemented the My Bookings page.
+- Added appointment cancellation with a confirmation prompt.
+- Displayed upcoming, past and cancelled appointments.
+- Added timezone-aware date and time formatting.
+- Added automated frontend tests for booking functionality.
+
+### Learned
+
+- How React components communicate through props.
+- How component state manages selected services, dates and time slots.
+- How useEffect retrieves available slots when selections change.
+- How Axios communicates with booking API endpoints.
+- How conditional rendering controls booking interface states.
+- How AbortController cancels outdated API requests.
+- How frontend and backend validation work together.
+- How HTTP 409 conflicts can trigger availability updates.
+
+### Key Concepts
+
+**Why are available slots retrieved from the backend?**
+
+The backend has access to current appointments, working hours
+and service durations. It calculates availability and enforces
+booking rules consistently.
+
+**Why does changing the service reset the selected time?**
+
+Different services may have different durations. A previously
+selected time may no longer be valid for another service.
+
+**Why is appointment availability checked again during booking?**
+
+Another customer may book the selected appointment after the
+available slots were retrieved. The backend must revalidate
+availability before confirming the appointment.
+
+**Why is cancellation confirmation necessary?**
+
+It helps prevent accidental cancellations and improves the
+customer experience.
+
+**Why does the frontend use timezone-aware date handling?**
+
+Business working hours and appointment times must remain
+consistent regardless of the customer's device timezone.
+
+### Testing Results
+
+- [x] Production build
+- [x] Business detail retrieval
+- [x] Service selection
+- [x] Calendar date selection
+- [x] Available slot retrieval
+- [x] Appointment confirmation
+- [x] Booking history retrieval
+- [x] Booking persistence after browser refresh
+- [x] Overlapping slot removal
+- [ ] Confirm appointment cancellation through the frontend
+- [ ] Confirm slot restoration after cancellation
+
+### Challenges and Solutions
+
+- Troubleshot intermittent MongoDB Atlas DNS resolution errors.
+- Tested DNS resolution using nslookup and Node.js DNS utilities.
+- Used an alternative DNS resolver to establish database connectivity.
+- Investigated missing Tailwind CSS styles after integrating new files.
+- Restored visible styling by restarting Vite and refreshing
+  the browser.
+
+### To Revisit
+
+- React props, state and hooks in greater depth.
+- Appointment rescheduling.
+- Provider dashboard and appointment management.
+- Mobile responsiveness and accessibility.
+- Frontend conflict handling with multiple customer sessions.
