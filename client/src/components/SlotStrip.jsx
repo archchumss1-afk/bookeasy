@@ -13,12 +13,12 @@ const SAMPLE = [
 const CHIP = {
   taken: 'bg-mist text-ink-soft line-through',
   free: 'border border-pine/30 bg-pine-tint text-pine-dark',
-  picked: 'bg-turmeric font-semibold text-ink',
+  picked: 'bg-turmeric font-semibold text-mist',
 };
 
 export default function SlotStrip() {
   return (
-    <div aria-hidden="true" className="rounded-2xl border border-line bg-white p-6">
+    <div aria-hidden="true" className="rounded-2xl border border-line bg-surface p-6">
       <div className="grid grid-cols-3 gap-2">
         {SAMPLE.map(({ time, state }) => (
           <span key={time} className={`rounded-full px-3 py-2 text-center text-sm tabular-nums ${CHIP[state]}`}>
