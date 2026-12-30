@@ -29,7 +29,7 @@ export default function BookingRow({ booking, kind, onCancel }) {
   }
 
   return (
-    <li className="flex flex-wrap items-start gap-x-5 gap-y-3 bg-white px-4 py-4 sm:px-5">
+    <li className="flex flex-wrap items-start gap-x-5 gap-y-3 bg-surface px-4 py-4 sm:px-5">
       {/* Date "stub" */}
       <div aria-hidden="true" className={`w-14 shrink-0 text-center ${kind === 'upcoming' ? '' : 'opacity-60'}`}>
         <p className="font-display text-3xl font-bold leading-none tabular-nums">{dayNumber(booking.date)}</p>
@@ -64,15 +64,15 @@ export default function BookingRow({ booking, kind, onCancel }) {
       </div>
 
       {kind === 'upcoming' && (
-        <div className="flex items-center gap-2 self-center">
+        <div className="flex flex-wrap items-center gap-2 self-center max-sm:w-full">
           {confirming ? (
             <>
-              <span className="text-sm text-ink-soft">Cancel this booking?</span>
+              <span className="text-sm text-ink-soft max-sm:w-full">Cancel this booking?</span>
               <button
                 type="button"
                 onClick={handleCancel}
                 disabled={busy}
-                className="rounded-md bg-danger px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                className="rounded-md bg-danger px-3 py-2 text-sm font-semibold text-mist disabled:opacity-60"
               >
                 {busy ? 'Cancelling...' : 'Yes, cancel it'}
               </button>

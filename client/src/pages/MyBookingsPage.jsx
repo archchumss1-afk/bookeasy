@@ -77,7 +77,7 @@ export default function MyBookingsPage() {
       )}
 
       {state.status === 'success' && state.bookings.length === 0 && (
-        <div className="mt-6 rounded-xl border border-dashed border-line bg-white px-6 py-12 text-center">
+        <div className="mt-6 rounded-xl border border-dashed border-line bg-surface px-6 py-12 text-center">
           <p className="font-display text-lg font-semibold">You have no bookings yet.</p>
           <p className="mt-1 text-ink-soft">Find a clinic or salon and pick a time that suits you.</p>
           <Link to="/" className="mt-4 inline-block font-semibold text-pine underline underline-offset-2">

@@ -43,14 +43,14 @@ export default function DatePicker({ today, openDays, value, onChange, disabled 
               onClick={() => onChange(date)}
               className={`relative flex h-12 flex-col items-center justify-center rounded-md text-sm tabular-nums transition-colors ${
                 selected
-                  ? 'bg-pine font-semibold text-white'
+                  ? 'bg-pine font-semibold text-mist'
                   : closed
                     ? 'cursor-not-allowed text-ink-soft/40'
-                    : 'border border-line bg-white hover:bg-pine-tint'
+                    : 'border border-line bg-surface hover:bg-pine-tint'
               }`}
             >
               {showMonth && (
-                <span aria-hidden="true" className={`absolute top-0.5 text-[10px] leading-none ${selected ? 'text-white/80' : 'text-ink-soft'}`}>
+                <span aria-hidden="true" className={`absolute top-0.5 text-[10px] leading-none ${selected ? 'text-mist/80' : 'text-ink-soft'}`}>
                   {formatMonthShort(date)}
                 </span>
               )}

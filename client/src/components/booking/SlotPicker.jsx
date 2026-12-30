@@ -32,7 +32,7 @@ export default function SlotPicker({ state, value, onChange, onRetry }) {
             aria-pressed={selected}
             onClick={() => onChange(slot.startTime)}
             className={`rounded-full px-3 py-2 text-sm tabular-nums transition-colors ${
-              selected ? 'bg-turmeric font-semibold text-ink' : 'border border-pine/30 bg-pine-tint text-pine-dark hover:border-pine'
+              selected ? 'bg-turmeric font-semibold text-mist' : 'border border-pine/30 bg-pine-tint text-pine-dark hover:border-pine'
             }`}
           >
             {formatTime(slot.startTime)}
