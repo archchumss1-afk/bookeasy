@@ -32,7 +32,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-6">
+    <div className="auth-box">
       <h1 className="font-display text-3xl font-bold tracking-tight">Log in</h1>
       <p className="mt-2 text-ink-soft">Welcome back. Log in to see and manage your appointments.</p>
 

@@ -10,9 +10,9 @@ export default function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <header className="border-b border-line bg-white">
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <header className="border-b border-line bg-surface">
+      <nav aria-label="Main" className="wrap navigation">
+        <div className="nav-links">
           <Link to="/" aria-label="BookEasy home">
             <Logo />
           </Link>
@@ -31,10 +31,10 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="account">
           {user ? (
             <>
-              <span className="text-sm text-ink-soft">
+              <span className="identity text-sm text-ink-soft">
                 Signed in as <span className="font-medium text-ink">{user.name}</span>
               </span>
               <button type="button" onClick={logout} className="rounded-md px-2 py-1 text-sm font-medium text-ink hover:bg-pine-tint">

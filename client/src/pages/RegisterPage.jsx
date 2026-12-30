@@ -44,7 +44,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-6">
+    <div className="auth-box">
       <h1 className="font-display text-3xl font-bold tracking-tight">Create your account</h1>
       <p className="mt-2 text-ink-soft">It takes less than a minute.</p>
 
@@ -57,7 +57,7 @@ export default function RegisterPage() {
             {ROLE_OPTIONS.map((option) => (
               <label
                 key={option.value}
-                className="flex cursor-pointer items-start gap-3 rounded-md border border-line bg-white p-3 has-[:checked]:border-pine has-[:checked]:bg-pine-tint"
+                className="flex cursor-pointer items-start gap-3 rounded-md border border-line bg-surface p-3 has-[:checked]:border-pine has-[:checked]:bg-pine-tint"
               >
                 <input
                   type="radio"
